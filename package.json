@@ -1,0 +1,17 @@
+{
+  "name": "pipeworx-catalog-offline",
+  "version": "1.0.0",
+  "description": "Local, read-only MCP server: an offline index of the Pipeworx source catalog for discovery. Makes no network calls.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "repository": { "type": "git", "url": "git+https://github.com/pipeworx-io/pipeworx.git" },
+  "bin": { "pipeworx-catalog-offline": "src/index.js" },
+  "files": ["src", "data"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/stdio.test.mjs",
+    "update-snapshot": "node scripts/update-snapshot.mjs"
+  }
+}

@@ -22,6 +22,20 @@ Pipeworx is not a directory. It's a metered data gateway. The data sources behin
 
 Works with Claude Desktop, Cursor, Windsurf, and any MCP client.
 
+## Run locally (offline catalog index)
+
+The hosted gateway above is the way to use Pipeworx. This repository also ships a small local MCP server, `pipeworx-catalog-offline`, that helps an agent find the right source before connecting. It answers from a JSON snapshot of the public registry index in `data/catalog.json` (source names, descriptions, category tags and tool names; no live data, schemas or tool descriptions) and makes no network calls.
+
+```bash
+npm ci
+npm start        # MCP over stdio; or: node src/index.js
+npm test         # runs every tool over stdio with network access trapped
+```
+
+Tools (all read-only): `pipeworx_search_sources`, `pipeworx_get_source`, `pipeworx_list_categories`, `pipeworx_connection_config` (prints gateway connection snippets as text). Every answer includes `as_of`, the snapshot date.
+
+Refresh the snapshot from the public index: `npm run update-snapshot` (reads https://pipeworx.io/registry-index.json).
+
 ## Try it on Glama
 
 The [Glama listing](https://glama.ai/mcp/servers/pipeworx-io/pipeworx) lets you:
